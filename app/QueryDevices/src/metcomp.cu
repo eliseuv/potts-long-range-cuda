@@ -38,7 +38,7 @@ void CUDA_queryDevices(void)
 void CUDA_queryDevices(std::string filename)
 {
   std::ofstream file;
-  file.open(filename);
+  file.open(filename.c_str());
 
   file << "--- Query CUDA Devices ---\n";
 
