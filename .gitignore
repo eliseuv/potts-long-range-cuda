@@ -1,8 +1,8 @@
 # Files without extension
-#*
-#!*/
-#!*.*
-#!./Makefile
+*
+!*/
+!*.*
+!Makefile
 
 # Data files
 *.dat
