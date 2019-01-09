@@ -63,10 +63,10 @@ all: dirs cuda_build
 dirs:
 	mkdir -p ./sys/$(SYS)/obj ./app/$(APP)/obj ./app/$(APP)/bin
 
-cuda_build: $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
+cuda_build: dirs $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
 	$(LINKER) $^ $(LDFLAGS) $(CUDA_LIBS) -o ./app/$(APP)/bin/$(APP)_cuda
 
-cuda_run: dirs cuda_build
+cuda_run: cuda_build
 	$(CUDA_EXEC) ./app/$(APP)/bin/$(APP)_cuda
 
 # Clean build
