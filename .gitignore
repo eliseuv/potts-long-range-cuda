@@ -1,7 +1,5 @@
 # Files without extension
 *
-!*/
-!*.*
 !Makefile
 
 # Data files
