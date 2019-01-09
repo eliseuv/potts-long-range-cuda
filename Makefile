@@ -1,5 +1,5 @@
-SYS := PottsLongRange
-APP := Evolution
+#SYS := PottsLongRange
+APP := QueryDevices
 
 # Compiler
 COMPILER := g++
@@ -33,8 +33,10 @@ SYS_INCS  := -I./sys/$(SYS)/inc
 SYS_LIBS := $(CUDA_LIBS)
 
 # Application paths
-APP_SRC_FILES := $(wildcard ./app/$(APP)/src/*.cpp)
-APP_OBJ_FILES := $(patsubst ./app/$(APP)/src/%.cpp, ./app/$(APP)/obj/%.o, $(APP_SRC_FILES))
+APP_SRC_FILES := $(wildcard ./app/$(APP)/src/*.cpp) $(wildcard ./app/$(APP)/src/*.cu)
+APP_OBJ_FILES := $(APP_SRC_FILES)
+APP_OBJ_FILES := $(patsubst ./app/$(APP)/src/%.cpp, ./app/$(APP)/obj/%.o, $(APP_OBJ_FILES))
+APP_OBJ_FILES := $(patsubst ./app/$(APP)/src/%.cu, ./app/$(APP)/obj/%.o, $(APP_OBJ_FILES))
 
 APP_INCS  := $(SYS_INCS) -I./app/$(APP)/inc
 APP_LIBS := $(SYS_LIBS)
@@ -49,6 +51,8 @@ APP_LIBS := $(SYS_LIBS)
 
 # Application objects rule
 ./app/$(APP)/obj/%.o: ./app/$(APP)/src/%.cpp
+	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(APP_INCS) $(APP_LIBS)
+./app/$(APP)/obj/%.o: ./app/$(APP)/src/%.cu
 	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(APP_INCS) $(APP_LIBS)
 
 #########################################################################
