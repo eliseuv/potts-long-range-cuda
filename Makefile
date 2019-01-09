@@ -41,6 +41,8 @@ APP_OBJ_FILES := $(patsubst ./app/$(APP)/src/%.cu, ./app/$(APP)/obj/%.o, $(APP_O
 APP_INCS  := $(SYS_INCS) -I./app/$(APP)/inc
 APP_LIBS := $(SYS_LIBS)
 
+OBJ_FILES := $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
+
 #########################################################################
 
 # System objects rule
@@ -63,8 +65,8 @@ all: dirs cuda_build
 dirs:
 	mkdir -p ./sys/$(SYS)/obj ./app/$(APP)/obj ./app/$(APP)/bin
 
-cuda_build: dirs $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
-	$(LINKER) $^ $(LDFLAGS) $(CUDA_LIBS) -o ./app/$(APP)/bin/$(APP)_cuda
+cuda_build: dirs $(OBJ_FILES)
+	$(LINKER) $(OBJ_FILES) $(LDFLAGS) $(CUDA_LIBS) -o ./app/$(APP)/bin/$(APP)_cuda
 
 cuda_run: cuda_build
 	$(CUDA_EXEC) ./app/$(APP)/bin/$(APP)_cuda
