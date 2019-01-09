@@ -1,0 +1,70 @@
+SYS := PottsLongRange
+APP := Evolution
+
+# Compiler
+COMPILER := g++
+CCFLAGS := #-std=c++17 -O3
+# CUDA compiler
+CUDA_COMPILER := nvcc
+CUDA_FLAGS :=
+# Linker
+LINKER := $(CUDA_COMPILER)
+LDFLAGS := #-O3
+
+# CUDA path
+#CUDA_PATH := /opt/nvidia/cuda
+CUDA_PATH := /opt/cuda
+
+# Libraries
+CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurand
+
+# Execution
+CUDA_EXEC := optirun nvprof
+
+#########################################################################
+
+# System paths
+SYS_SRC_FILES := $(wildcard ./sys/$(SYS)/src/*.cpp) $(wildcard ./sys/$(SYS)/src/*.cu)
+SYS_OBJ_FILES := $(SYS_SRC_FILES)
+SYS_OBJ_FILES := $(patsubst ./sys/$(SYS)/src/%.cpp, ./sys/$(SYS)/obj/%.o, $(SYS_OBJ_FILES))
+SYS_OBJ_FILES := $(patsubst ./sys/$(SYS)/src/%.cu, ./sys/$(SYS)/obj/%.o, $(SYS_OBJ_FILES))
+
+SYS_INCS  := -I./sys/$(SYS)/inc
+SYS_LIBS := $(CUDA_LIBS)
+
+# Application paths
+APP_SRC_FILES := $(wildcard ./app/$(APP)/src/*.cpp)
+APP_OBJ_FILES := $(patsubst ./app/$(APP)/src/%.cpp, ./app/$(APP)/obj/%.o, $(APP_SRC_FILES))
+
+APP_INCS  := $(SYS_INCS) -I./app/$(APP)/inc
+APP_LIBS := $(SYS_LIBS)
+
+#########################################################################
+
+# System objects rule
+./sys/$(SYS)/obj/%.o: ./sys/$(SYS)/src/%.cpp
+	$(COMPILER) -c $< -o $@ $(CCFLAGS) $(SYS_INCS) $(SYS_LIBS)
+./sys/$(SYS)/obj/%.o: ./sys/$(SYS)/src/%.cu
+	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(SYS_INCS) $(SYS_LIBS)
+
+# Application objects rule
+./app/$(APP)/obj/%.o: ./app/$(APP)/src/%.cpp
+	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(APP_INCS) $(APP_LIBS)
+
+#########################################################################
+
+# CUDA compilation
+all: dirs cuda_build
+
+dirs:
+	mkdir -p ./sys/$(SYS)/obj ./app/$(APP)/obj ./app/$(APP)/bin
+
+cuda_build: $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
+	$(LINKER) $^ $(LDFLAGS) $(CUDA_LIBS) -o ./app/$(APP)/bin/$(APP)_cuda
+
+cuda_run: dirs cuda_build
+	$(CUDA_EXEC) ./app/$(APP)/bin/$(APP)_cuda
+
+# Clean build
+clean:
+	rm -rf ./sys/$(SYS)/obj ./app/$(APP)/obj ./app/$(APP)/bin
