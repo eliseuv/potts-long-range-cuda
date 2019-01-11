@@ -3,7 +3,7 @@ APP := Evolution
 
 # Compiler
 COMPILER := g++
-CCFLAGS := #-std=c++17 -O3
+CCFLAGS := -std=c++11 #-O3
 # CUDA compiler
 CUDA_COMPILER := nvcc
 CUDA_FLAGS :=
