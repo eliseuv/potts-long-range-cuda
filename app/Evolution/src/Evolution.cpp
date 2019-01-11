@@ -1,5 +1,4 @@
 #include "metcomp.h"
-#include "fileio.h"
 #include "timer.h"
 #include "metcomp.cuh"
 #include "potts.cuh"

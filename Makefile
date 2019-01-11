@@ -1,5 +1,5 @@
-#SYS := PottsLongRange
-APP := QueryDevices
+SYS := PottsLongRange
+APP := Evolution
 
 # Compiler
 COMPILER := g++
