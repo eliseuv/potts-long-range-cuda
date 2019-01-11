@@ -6,7 +6,7 @@ COMPILER := g++
 CCFLAGS := -std=c++11 #-O3
 # CUDA compiler
 CUDA_COMPILER := nvcc
-CUDA_FLAGS := -std=gnu++11 #-O3
+CUDA_FLAGS := #-std=c++11 #-O3
 # Linker
 LINKER := $(CUDA_COMPILER)
 LDFLAGS := $(CUDA_FLAGS)
