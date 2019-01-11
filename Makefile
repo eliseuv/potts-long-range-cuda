@@ -6,14 +6,14 @@ COMPILER := g++
 CCFLAGS := -std=c++11 #-O3
 # CUDA compiler
 CUDA_COMPILER := nvcc
-CUDA_FLAGS :=
+CUDA_FLAGS := -std=c++11 #-O3
 # Linker
 LINKER := $(CUDA_COMPILER)
-LDFLAGS := #-O3
+LDFLAGS := $(CUDA_FLAGS)
 
 # CUDA path
-#CUDA_PATH := /opt/nvidia/cuda
-CUDA_PATH := /opt/cuda
+CUDA_PATH := /opt/nvidia/cuda
+#CUDA_PATH := /opt/cuda
 
 # Libraries
 CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurand
