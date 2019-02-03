@@ -4,6 +4,9 @@
 !*/
 !Makefile
 
+# Directory with job scripts
+jobs/
+
 # Object files
 *.o
 
