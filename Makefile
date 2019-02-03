@@ -1,7 +1,11 @@
+# Where is it compiled HOME/CLUSTER
+LOCAL := CLUSTER
+
+# System and Application to be compiled
 SYS := PottsLongRange
 APP := Evolution
 
-# Compiler
+# C Compiler
 COMPILER := g++
 CCFLAGS := -std=c++11 #-O3
 # CUDA compiler
@@ -12,14 +16,21 @@ LINKER := $(CUDA_COMPILER)
 LDFLAGS := $(CUDA_FLAGS)
 
 # CUDA path
-CUDA_PATH := /opt/nvidia/cuda
-#CUDA_PATH := /opt/cuda
+ifeq ($(LOCAL), HOME)
+	CUDA_PATH := /opt/cuda
+else ifeq ($(LOCAL), CLUSTER)
+	CUDA_PATH := /opt/nvidia/cuda
+endif
 
 # Libraries
 CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurand
 
 # Execution
-CUDA_EXEC := optirun nvprof
+ifeq ($(LOCAL), HOME)
+	CUDA_EXEC := optirun nvprof
+else ifeq ($(LOCAL), CLUSTER)
+	CUDA_EXEC := nvprpof
+endif
 
 #########################################################################
 
@@ -60,7 +71,7 @@ OBJ_FILES := $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
 #########################################################################
 
 # CUDA compilation
-all: dirs cuda_build
+all: clean cuda_build
 
 dirs:
 	mkdir -p ./sys/$(SYS)/obj ./app/$(APP)/obj ./app/$(APP)/bin
