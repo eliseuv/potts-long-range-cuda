@@ -19,7 +19,7 @@ LDFLAGS := $(CUDA_FLAGS)
 ifeq ($(LOCAL), HOME)
 	CUDA_PATH := /opt/cuda
 else ifeq ($(LOCAL), CLUSTER)
-	CUDA_PATH := /opt/nvidia/cuda
+	CUDA_PATH := /opt/cuda-9.0/lib64
 endif
 
 # Libraries
@@ -29,7 +29,7 @@ CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurand
 ifeq ($(LOCAL), HOME)
 	CUDA_EXEC := optirun nvprof
 else ifeq ($(LOCAL), CLUSTER)
-	CUDA_EXEC := nvprpof
+	CUDA_EXEC := nvprof
 endif
 
 #########################################################################
