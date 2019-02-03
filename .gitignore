@@ -4,6 +4,9 @@
 !*/
 !Makefile
 
+# Object files
+*.o
+
 # Data files
 *.dat
 
