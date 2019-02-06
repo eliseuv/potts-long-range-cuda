@@ -1,4 +1,3 @@
-# NEW COMMENT
 # Where is it compiled HOME/CLUSTER
 LOCAL := CLUSTER
 
