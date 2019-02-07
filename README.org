@@ -1,0 +1,14 @@
+#+TITLE: Potts Model
+#+AUTHOR: Eliseu Venites Filho
+
+[[https://en.wikipedia.org/wiki/Potts_model][Potts Model]]
+
+* Systems
+** Potts Long Range
+
+* Applications
+** Time evolution
+
+* Makefile
+
+* TODO
