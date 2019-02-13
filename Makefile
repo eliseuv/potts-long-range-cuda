@@ -84,8 +84,7 @@ OBJ_FILES := $(SHARED_OBJ_FILES) $(SYS_OBJ_FILES) $(SIM_OBJ_FILES)
 
 #########################################################################
 
-# CUDA compilation
-all: clean cuda_build
+all: cuda_run clean
 
 dirs:
 	mkdir -p ./shared/obj ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin
@@ -96,6 +95,5 @@ cuda_build: dirs $(OBJ_FILES)
 cuda_run: cuda_build
 	$(CUDA_EXEC) ./sim/$(SIM)/bin/$(SIM)_cuda
 
-# Clean build
 clean:
 	rm -rf ./shared/obj ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin
