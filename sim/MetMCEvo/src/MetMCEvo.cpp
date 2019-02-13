@@ -1,7 +1,7 @@
 #include "metcomp.h"
 #include "timer.h"
 #include "metcomp.cuh"
-#include "potts.cuh"
+#include "PottsLR2D.cuh"
 
 int main()
 {
@@ -28,7 +28,7 @@ int main()
   // Create system
   timer.start();
 
-  Potts2D<double> sys(L, L, q, T, J, sig, T0inf, s0);
+  PottsLR2D<double> sys(L, L, q, T, J, sig, T0inf, s0);
 
   timer.stop();
   timer.print("\nConstructor");

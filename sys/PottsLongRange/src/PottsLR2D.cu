@@ -1,4 +1,4 @@
-#include "potts.cuh"
+#include "PottsLR2D.cuh"
 
 /********************/
 /*    Potts Model   */
@@ -112,7 +112,7 @@ __global__ void sq_arr(const unint N, T *const arr, T *const arr2)
 }
 
 /*****************************/
-/*    CUDA Potts2D Kernels   */
+/*    CUDA PottsLR2D Kernels   */
 /*****************************/
 
 // Initialize lattice with a given value
@@ -245,7 +245,7 @@ __global__ void H_LongRange_int_local(unint *lattice, const unint lx, const unin
 
 // Initialize Lattice
 template <typename real>
-void Potts2D<real>::_Lattice_fill(const bool T0inf, const unint s0)
+void PottsLR2D<real>::_Lattice_fill(const bool T0inf, const unint s0)
 {
 
   unint blockSize = MAXBLOCK_X;
@@ -285,7 +285,7 @@ void Potts2D<real>::_Lattice_fill(const bool T0inf, const unint s0)
 
 // Calculate magnetization
 template <typename real>
-real Potts2D<real>::_Magnet(void)
+real PottsLR2D<real>::_Magnet(void)
 {
   const unint blockSize = MAXBLOCK_X;
   unint numBlocks = (_N+blockSize-1)/blockSize;
@@ -326,7 +326,7 @@ real Potts2D<real>::_Magnet(void)
 
 // Long range Hamiltonian (in units of J)
 template <typename real>
-real Potts2D<real>::_H_LongRange(void)
+real PottsLR2D<real>::_H_LongRange(void)
 {
   // Number of interactions
   unint M = (_N*(_N-1))/2;
@@ -396,7 +396,7 @@ real Potts2D<real>::_H_LongRange(void)
 
 // Specific heat
 template <typename real>
-real Potts2D<real>::spec_heat(const unint eq_steps)
+real PottsLR2D<real>::spec_heat(const unint eq_steps)
 {
   #ifdef DEBUG_POTTS
   if (eq_steps >= _t){
@@ -481,7 +481,7 @@ real Potts2D<real>::spec_heat(const unint eq_steps)
 
 // Magnetization
 template <typename real>
-real Potts2D<real>::_Magnet_cpu(void)
+real PottsLR2D<real>::_Magnet_cpu(void)
 {
   // Number of spins si=1
   unint n1 = 0;
@@ -495,7 +495,7 @@ real Potts2D<real>::_Magnet_cpu(void)
 
 // Long range Hamiltonian (in units of J) CPU
 template <typename real>
-real Potts2D<real>::_H_LongRange_cpu(void)
+real PottsLR2D<real>::_H_LongRange_cpu(void)
 {
   // Energy
   real E = 0;
@@ -541,7 +541,7 @@ real Potts2D<real>::_H_LongRange_cpu(void)
 
 // Long range Hamiltonian local (in units of J) CPU
 template <typename real>
-real Potts2D<real>::_H_LongRange_local_cpu(unint ix, unint iy, unint s)
+real PottsLR2D<real>::_H_LongRange_local_cpu(unint ix, unint iy, unint s)
 {
   real E = 0;
   real d2;
@@ -595,7 +595,7 @@ real Potts2D<real>::_H_LongRange_local_cpu(unint ix, unint iy, unint s)
 
 // Monte Carlo Metropolis (CPU)
 template <typename real>
-void Potts2D<real>::MC_Metropolis_cpu(const unint steps)
+void PottsLR2D<real>::MC_Metropolis_cpu(const unint steps)
 {
 
   // PRNG (host)
@@ -676,7 +676,7 @@ void Potts2D<real>::MC_Metropolis_cpu(const unint steps)
 
 // Monte Carlo Metropolis (CPU)
 template <typename real>
-void Potts2D<real>::MC_Metropolis_cpu(const unint runs, const unint steps)
+void PottsLR2D<real>::MC_Metropolis_cpu(const unint runs, const unint steps)
 {
   // PRNG (host)
   std::random_device rand_dev;
@@ -777,7 +777,7 @@ void Potts2D<real>::MC_Metropolis_cpu(const unint runs, const unint steps)
 
 // Magnetic Susceptibility
 template <typename real>
-real Potts2D<real>::suscept_cpu(const unint eq_steps)
+real PottsLR2D<real>::suscept_cpu(const unint eq_steps)
 {
   #ifdef DEBUG_POTTS
   if (eq_steps >= _t){
@@ -804,7 +804,7 @@ real Potts2D<real>::suscept_cpu(const unint eq_steps)
 
 // Specific heat
 template <typename real>
-real Potts2D<real>::spec_heat_cpu(const unint eq_steps)
+real PottsLR2D<real>::spec_heat_cpu(const unint eq_steps)
 {
   #ifdef DEBUG_POTTS
   if (eq_steps >= _t){
@@ -830,12 +830,12 @@ real Potts2D<real>::spec_heat_cpu(const unint eq_steps)
 }
 
 /*****************************************/
-/*    Potts2D General Member Functions   */
+/*    PottsLR2D General Member Functions   */
 /*****************************************/
 
 // Constructor
 template <typename real>
-Potts2D<real>::Potts2D(const unint lx, const unint ly, const unint q, const real T, const real J, const real sig, const bool T0inf, const unint s0)
+PottsLR2D<real>::PottsLR2D(const unint lx, const unint ly, const unint q, const real T, const real J, const real sig, const bool T0inf, const unint s0)
   : _lx(lx), _ly(ly), _N(lx*ly), _q(q), _t(0), _runs(0),
     _T(T), _J(J), _BJ(J/T),
     _sig(sig), _ssig((2.0+sig)/2.0)
@@ -858,7 +858,7 @@ Potts2D<real>::Potts2D(const unint lx, const unint ly, const unint q, const real
 
 // Destructor
 template <typename real>
-Potts2D<real>::~Potts2D()
+PottsLR2D<real>::~PottsLR2D()
 {
   // Free memory
   // free(_lattice);
@@ -870,7 +870,7 @@ Potts2D<real>::~Potts2D()
 
 // Reset
 template <typename real>
-void Potts2D<real>::reset(const real T, const real J, const real sig, const bool T0inf, const unint s0){
+void PottsLR2D<real>::reset(const real T, const real J, const real sig, const bool T0inf, const unint s0){
 
   // Reset Lattice
   _Lattice_fill(T0inf, s0);
@@ -900,17 +900,17 @@ void Potts2D<real>::reset(const real T, const real J, const real sig, const bool
 
 // Get energy
 template <typename real>
-real Potts2D<real>::energy(void)
+real PottsLR2D<real>::energy(void)
 { return _E[_t]*_J; }
 
 // Get magnetization
 template <typename real>
-real Potts2D<real>::magnet(void)
+real PottsLR2D<real>::magnet(void)
 { return _M[_t]; }
 
 // Print Grid
 template <typename real>
-void Potts2D<real>::print_grid()
+void PottsLR2D<real>::print_grid()
 {
   std::cout << std::endl;
   for (size_t i = 0; i < _N; i++) {
@@ -922,7 +922,7 @@ void Potts2D<real>::print_grid()
 
 // Print
 template <typename real>
-void Potts2D<real>::print()
+void PottsLR2D<real>::print()
 {
   std::cout << "\nPotts 2D (CUDA): " << "t = " << _t << "\t" << _q << " states, " << _lx << "x" << _ly << " = " << _N << " lattice" << std::endl;
   std::cout << "T = " << _T << ", J = " <<  _J << ", sigma = " << _sig << std::endl;
@@ -950,10 +950,10 @@ void Potts2D<real>::print()
 
 // Plot
 template <typename real>
-void Potts2D<real>::plot_magnet(void)
+void PottsLR2D<real>::plot_magnet(void)
 {
   Gnuplot gp;
-  gp("set title \'Potts2D\'");
+  gp("set title \'PottsLR2D\'");
   gp("set xlabel \'MCsteps\'");
   gp("set ylabel \'Magnetization\'");
   gp("plot \'-\' w l");
@@ -968,10 +968,10 @@ void Potts2D<real>::plot_magnet(void)
 }
 
 template <typename real>
-void Potts2D<real>::plot_energy(void)
+void PottsLR2D<real>::plot_energy(void)
 {
   Gnuplot gp;
-  gp("set title \'Potts2D\'");
+  gp("set title \'PottsLR2D\'");
   gp("set xlabel \'MCsteps\'");
   gp("set ylabel \'Energy\'");
   gp("plot \'-\' w l");
@@ -987,21 +987,21 @@ void Potts2D<real>::plot_energy(void)
 
 // Save Energy and Magnetization data
 template <typename real>
-void Potts2D<real>::write_data(void)
+void PottsLR2D<real>::write_data(void)
 {
   std::ofstream Efile;
-  Efile.open("./dat/Potts2D/Potts2D_"+std::to_string(_ly)+'x'+std::to_string(_lx)+"_q="+std::to_string(_q)+"_J="+std::to_string(_J)+"_sig="+std::to_string(_sig)+"_T="+std::to_string(_T)+"_runs="+std::to_string(_runs)+"_t="+std::to_string(_t)+"_Energy.dat");
+  Efile.open("./dat/PottsLR2D/PottsLR2D_"+std::to_string(_ly)+'x'+std::to_string(_lx)+"_q="+std::to_string(_q)+"_J="+std::to_string(_J)+"_sig="+std::to_string(_sig)+"_T="+std::to_string(_T)+"_runs="+std::to_string(_runs)+"_t="+std::to_string(_t)+"_Energy.dat");
   for (size_t t = 0; t <= _t; t++)
     Efile << t << '\t' << _E[t]/_N << '\n';
   Efile.close();
   std::ofstream Mfile;
-  Mfile.open("./dat/Potts2D/Potts2D_"+std::to_string(_ly)+'x'+std::to_string(_lx)+"_q="+std::to_string(_q)+"_J="+std::to_string(_J)+"_sig="+std::to_string(_sig)+"_T="+std::to_string(_T)+"_runs="+std::to_string(_runs)+"_t="+std::to_string(_t)+"_Magnet.dat");
+  Mfile.open("./dat/PottsLR2D/PottsLR2D_"+std::to_string(_ly)+'x'+std::to_string(_lx)+"_q="+std::to_string(_q)+"_J="+std::to_string(_J)+"_sig="+std::to_string(_sig)+"_T="+std::to_string(_T)+"_runs="+std::to_string(_runs)+"_t="+std::to_string(_t)+"_Magnet.dat");
   for (size_t t = 0; t <= _t; t++)
     Mfile << t << '\t' << _M[t] << '\n';
   Mfile.close();
 }
 
 // Template explicit instantiation
-template class Potts2D<float>;
-template class Potts2D<double>;
+template class PottsLR2D<float>;
+template class PottsLR2D<double>;
 

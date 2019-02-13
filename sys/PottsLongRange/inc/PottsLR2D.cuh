@@ -51,7 +51,7 @@
  *
  */
 template <typename real>
-class Potts2D
+class PottsLR2D
 {
 private:
   // Time
@@ -98,9 +98,9 @@ public:
   real spec_heat_cpu(const unint eq_steps);
 
   // Constructor
-  Potts2D(const unint lx, const unint ly, const unint q, const real T, const real J, const real sig, const bool T0inf, const unint s0);
+  PottsLR2D(const unint lx, const unint ly, const unint q, const real T, const real J, const real sig, const bool T0inf, const unint s0);
   // Destructor
-  ~Potts2D();
+  ~PottsLR2D();
 
   // Reset
   void reset(const real T, const real J, const real sig, const bool T0inf, const unint s0);
