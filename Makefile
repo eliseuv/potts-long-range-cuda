@@ -29,7 +29,7 @@ CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurand
 ifeq ($(LOCAL), HOME)
 	CUDA_EXEC := nvprof
 else ifeq ($(LOCAL), CLUSTER)
-	CUDA_EXEC := nvprof --devices 0
+	CUDA_EXEC := nvprof
 endif
 
 #########################################################################
