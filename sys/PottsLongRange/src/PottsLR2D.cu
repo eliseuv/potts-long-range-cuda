@@ -1,8 +1,8 @@
 #include "PottsLR2D.cuh"
 
-/********************/
-/*    Potts Model   */
-/********************/
+/**********************************/
+/*    Potts Model Long Range 2D   */
+/**********************************/
 
 #include <fstream>
 #include <cooperative_groups.h>

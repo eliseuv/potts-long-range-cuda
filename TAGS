@@ -8,23 +8,23 @@ class Timer {Timer13,153
   duration _elapsed;_elapsed20,327
   real _value;_value21,348
 
-/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/potts.cuh,531
-  unint _runs;_runs59,1650
-  unint _lx, _ly, _N, _q;_lx61,1678
-  unint _lx, _ly, _N, _q;_ly61,1678
-  unint _lx, _ly, _N, _q;_N61,1678
-  unint _lx, _ly, _N, _q;_q61,1678
-  unint *_lattice;_lattice62,1704
-  unint *_gpu_lattice;_gpu_lattice63,1723
-  real _T, _J, _BJ, _sig, _ssig;_T65,1780
-  real _T, _J, _BJ, _sig, _ssig;_J65,1780
-  real _T, _J, _BJ, _sig, _ssig;_BJ65,1780
-  real _T, _J, _BJ, _sig, _ssig;_sig65,1780
-  real _T, _J, _BJ, _sig, _ssig;_ssig65,1780
-  real *_E;_E67,1830
-  real *_M;_M68,1842
-
 /home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/metcomp.cuh,0
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/PottsLR2D.cuh,531
+  unint _runs;_runs59,1652
+  unint _lx, _ly, _N, _q;_lx61,1680
+  unint _lx, _ly, _N, _q;_ly61,1680
+  unint _lx, _ly, _N, _q;_N61,1680
+  unint _lx, _ly, _N, _q;_q61,1680
+  unint *_lattice;_lattice62,1706
+  unint *_gpu_lattice;_gpu_lattice63,1725
+  real _T, _J, _BJ, _sig, _ssig;_T65,1782
+  real _T, _J, _BJ, _sig, _ssig;_J65,1782
+  real _T, _J, _BJ, _sig, _ssig;_BJ65,1782
+  real _T, _J, _BJ, _sig, _ssig;_sig65,1782
+  real _T, _J, _BJ, _sig, _ssig;_ssig65,1782
+  real *_E;_E67,1832
+  real *_M;_M68,1844
 
 /home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/gnuplot.h,382
 class GnuplotGnuplot10,141
@@ -45,46 +45,46 @@ inline T SIGN(const T1 &a, const T2 &b) {SIGN72,1502
 typedef unsigned int unint;unint82,1655
 #define INSTANTIATE_REAL(INSTANTIATE_REAL90,1748
 
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/src/PottsLR2D.cu,2648
+namespace cg = cooperative_groups;cg13,189
+#define LTHR LTHR17,249
+#define MAXBLOCK_X MAXBLOCK_X18,265
+#define MAXGRID_X MAXGRID_X19,289
+#define MAXGRID_Y MAXGRID_Y20,318
+__device__ T reduce_sum(T in, cg::thread_block cta)reduce_sum29,533
+__global__ void initRNG(curandState *const rngStates, const unint seed)initRNG54,948
+__global__ void red_shmem(const unint N, T *in_data, T *out_data)red_shmem64,1237
+__global__ void sq_arr(const unint N, T *const arr, T *const arr2)sq_arr104,2041
+__global__ void Lattice_T0zero_fill(const unint N, const unint s0, unint *const lattice)Lattice_T0zero_fill119,2431
+__global__ void Lattice_T0inf_fill(const unint N, const unint q, unint *const lattice, curandStaLattice_T0inf_fill129,2723
+__global__ void Magnet(const unint N, const unint *const lattice, unint *const sum_red)Magnet140,3049
+__global__ void H_LongRange_int(unint lx, unint ly, unint N, real ssign, unint *lattice, real *EH_LongRange_int167,3643
+__global__ void H_LongRange_int_local(unint *lattice, const unint lx, const unint N, const real H_LongRange_int_local203,4448
+void PottsLR2D<real>::_Lattice_fill(const bool T0inf, const unint s0)_Lattice_fill248,5591
+real PottsLR2D<real>::_Magnet(void)_Magnet288,6685
+real PottsLR2D<real>::_H_LongRange(void)_H_LongRange329,7896
+real PottsLR2D<real>::spec_heat(const unint eq_steps)spec_heat399,9837
+real PottsLR2D<real>::_Magnet_cpu(void)_Magnet_cpu484,12103
+real PottsLR2D<real>::_H_LongRange_cpu(void)_H_LongRange_cpu498,12407
+real PottsLR2D<real>::_H_LongRange_local_cpu(unint ix, unint iy, unint s)_H_LongRange_local_cpu544,13380
+void PottsLR2D<real>::MC_Metropolis_cpu(const unint steps)MC_Metropolis_cpu598,14473
+void PottsLR2D<real>::MC_Metropolis_cpu(const unint runs, const unint steps)MC_Metropolis_cpu679,16361
+real PottsLR2D<real>::suscept_cpu(const unint eq_steps)suscept_cpu780,18781
+real PottsLR2D<real>::spec_heat_cpu(const unint eq_steps)spec_heat_cpu807,19309
+PottsLR2D<real>::PottsLR2D(const unint lx, const unint ly, const unint q, const real T, const rePottsLR2D838,19978
+PottsLR2D<real>::~PottsLR2D()~PottsLR2D861,20550
+void PottsLR2D<real>::reset(const real T, const real J, const real sig, const bool T0inf, const reset873,20734
+real PottsLR2D<real>::energy(void)energy903,21237
+real PottsLR2D<real>::magnet(void)magnet908,21341
+void PottsLR2D<real>::print_grid()print_grid913,21435
+void PottsLR2D<real>::print()print925,21685
+void PottsLR2D<real>::plot_magnet(void)plot_magnet953,22522
+void PottsLR2D<real>::plot_energy(void)plot_energy971,22923
+void PottsLR2D<real>::write_data(void)write_data990,23354
+
 /home/drfreeman/Codes/PottsModel/sys/PottsLongRange/src/metcomp.cu,124
 void CUDA_queryDevices(void)CUDA_queryDevices9,226
 void CUDA_queryDevices(std::string filename)CUDA_queryDevices38,1476
-
-/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/src/potts.cu,2604
-namespace cg = cooperative_groups;cg13,185
-#define LTHR LTHR17,245
-#define MAXBLOCK_X MAXBLOCK_X18,261
-#define MAXGRID_X MAXGRID_X19,285
-#define MAXGRID_Y MAXGRID_Y20,314
-__device__ T reduce_sum(T in, cg::thread_block cta)reduce_sum29,529
-__global__ void initRNG(curandState *const rngStates, const unint seed)initRNG54,944
-__global__ void red_shmem(const unint N, T *in_data, T *out_data)red_shmem64,1233
-__global__ void sq_arr(const unint N, T *const arr, T *const arr2)sq_arr104,2037
-__global__ void Lattice_T0zero_fill(const unint N, const unint s0, unint *const lattice)Lattice_T0zero_fill119,2425
-__global__ void Lattice_T0inf_fill(const unint N, const unint q, unint *const lattice, curandStaLattice_T0inf_fill129,2717
-__global__ void Magnet(const unint N, const unint *const lattice, unint *const sum_red)Magnet140,3043
-__global__ void H_LongRange_int(unint lx, unint ly, unint N, real ssign, unint *lattice, real *EH_LongRange_int167,3637
-__global__ void H_LongRange_int_local(unint *lattice, const unint lx, const unint N, const real H_LongRange_int_local203,4442
-void Potts2D<real>::_Lattice_fill(const bool T0inf, const unint s0)_Lattice_fill248,5585
-real Potts2D<real>::_Magnet(void)_Magnet288,6677
-real Potts2D<real>::_H_LongRange(void)_H_LongRange329,7886
-real Potts2D<real>::spec_heat(const unint eq_steps)spec_heat399,9825
-real Potts2D<real>::_Magnet_cpu(void)_Magnet_cpu484,12089
-real Potts2D<real>::_H_LongRange_cpu(void)_H_LongRange_cpu498,12391
-real Potts2D<real>::_H_LongRange_local_cpu(unint ix, unint iy, unint s)_H_LongRange_local_cpu544,13362
-void Potts2D<real>::MC_Metropolis_cpu(const unint steps)MC_Metropolis_cpu598,14453
-void Potts2D<real>::MC_Metropolis_cpu(const unint runs, const unint steps)MC_Metropolis_cpu679,16339
-real Potts2D<real>::suscept_cpu(const unint eq_steps)suscept_cpu780,18757
-real Potts2D<real>::spec_heat_cpu(const unint eq_steps)spec_heat_cpu807,19283
-Potts2D<real>::Potts2D(const unint lx, const unint ly, const unint q, const real T, const real JPotts2D838,19948
-Potts2D<real>::~Potts2D()~Potts2D861,20516
-void Potts2D<real>::reset(const real T, const real J, const real sig, const bool T0inf, const unreset873,20696
-real Potts2D<real>::energy(void)energy903,21197
-real Potts2D<real>::magnet(void)magnet908,21299
-void Potts2D<real>::print_grid()print_grid913,21391
-void Potts2D<real>::print()print925,21639
-void Potts2D<real>::plot_magnet(void)plot_magnet953,22474
-void Potts2D<real>::plot_energy(void)plot_energy971,22871
-void Potts2D<real>::write_data(void)write_data990,23298
 
 /home/drfreeman/Codes/PottsModel/sys/PottsLongRange/src/timer.cpp,223
 Timer<real>::Timer(void)Timer10,116
@@ -131,7 +131,7 @@ cuda_run: cuda_buildcuda_run82,2386
 clean:clean86,2465
 
 /home/drfreeman/Codes/PottsModel/sim/MetMCEvo/src/MetMCEvo.cpp,21
-int main()main6,85
+int main()main6,89
 
 /home/drfreeman/Codes/PottsModel/sim/QueryDevices/inc/metcomp.cuh,0
 

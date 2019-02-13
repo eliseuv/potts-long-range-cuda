@@ -34,14 +34,23 @@ endif
 
 #########################################################################
 
+# Shared path
+SHARED_SRC_FILES := $(wildcard ./shared/src/*.cpp) $(wildcard ./shared/src/*.cu)
+SHARED_OBJ_FILES := $(SHARED_SRC_FILES)
+SHARED_OBJ_FILES := $(patsubst ./shared/src/%.cpp, ./shared/obj/%.o, $(SHARED_OBJ_FILES))
+SHARED_OBJ_FILES := $(patsubst ./shared/src/%.cu, ./shared/obj/%.o, $(SHARED_OBJ_FILES))
+
+SHARED_INCS := -I./shared/inc
+SHARED_LIBS := $(CUDA_LIBS)
+
 # System paths
 SYS_SRC_FILES := $(wildcard ./sys/$(SYS)/src/*.cpp) $(wildcard ./sys/$(SYS)/src/*.cu)
 SYS_OBJ_FILES := $(SYS_SRC_FILES)
 SYS_OBJ_FILES := $(patsubst ./sys/$(SYS)/src/%.cpp, ./sys/$(SYS)/obj/%.o, $(SYS_OBJ_FILES))
 SYS_OBJ_FILES := $(patsubst ./sys/$(SYS)/src/%.cu, ./sys/$(SYS)/obj/%.o, $(SYS_OBJ_FILES))
 
-SYS_INCS  := -I./sys/$(SYS)/inc
-SYS_LIBS := $(CUDA_LIBS)
+SYS_INCS  := $(SHARED_INCS) -I./sys/$(SYS)/inc
+SYS_LIBS := $(SHARED_LIBS)
 
 # Simulation paths
 SIM_SRC_FILES := $(wildcard ./sim/$(SIM)/src/*.cpp) $(wildcard ./sim/$(SIM)/src/*.cu)
@@ -52,9 +61,14 @@ SIM_OBJ_FILES := $(patsubst ./sim/$(SIM)/src/%.cu, ./sim/$(SIM)/obj/%.o, $(SIM_O
 SIM_INCS  := $(SYS_INCS) -I./sim/$(SIM)/inc
 SIM_LIBS := $(SYS_LIBS)
 
-OBJ_FILES := $(SYS_OBJ_FILES) $(SIM_OBJ_FILES)
+OBJ_FILES := $(SHARED_OBJ_FILES) $(SYS_OBJ_FILES) $(SIM_OBJ_FILES)
 
 #########################################################################
+# Shared objects rule
+./shared/obj/%.o: ./shared/src/%.cpp
+	$(COMPILER) -c $< -o $@ $(CCFLAGS) $(SHARED_INCS) $(SHARED_LIBS)
+./shared/obj/%.o: ./shared/src/%.cu
+	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(SHARED_INCS) $(SHARED_LIBS)
 
 # System objects rule
 ./sys/$(SYS)/obj/%.o: ./sys/$(SYS)/src/%.cpp
@@ -74,7 +88,7 @@ OBJ_FILES := $(SYS_OBJ_FILES) $(SIM_OBJ_FILES)
 all: clean cuda_build
 
 dirs:
-	mkdir -p ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin
+	mkdir -p ./shared/obj ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin
 
 cuda_build: dirs $(OBJ_FILES)
 	$(LINKER) $(OBJ_FILES) $(LDFLAGS) $(CUDA_LIBS) -o ./sim/$(SIM)/bin/$(SIM)_cuda
@@ -84,4 +98,4 @@ cuda_run: cuda_build
 
 # Clean build
 clean:
-	rm -rf ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin
+	rm -rf ./shared/obj ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin
