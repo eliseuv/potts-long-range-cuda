@@ -19,11 +19,12 @@ LDFLAGS := $(CUDA_FLAGS)
 ifeq ($(LOCAL), HOME)
 	CUDA_PATH := /opt/cuda
 else ifeq ($(LOCAL), CLUSTER)
-	CUDA_PATH := /opt/cuda-9.0/lib64
+	CUDA_PATH := /opt/cuda-9.0
 endif
 
 # Libraries
-CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurand
+CUDA_INCS := -I$(CUDA_PATH)/include
+CUDA_LIBS := -L$(CUDA_PATH)/lib64 -lcudart -lcurand
 
 # Execution
 ifeq ($(LOCAL), HOME)
@@ -40,7 +41,7 @@ SHARED_OBJ_FILES := $(SHARED_SRC_FILES)
 SHARED_OBJ_FILES := $(patsubst ./shared/src/%.cpp, ./shared/obj/%.o, $(SHARED_OBJ_FILES))
 SHARED_OBJ_FILES := $(patsubst ./shared/src/%.cu, ./shared/obj/%.o, $(SHARED_OBJ_FILES))
 
-SHARED_INCS := -I./shared/inc
+SHARED_INCS := $(CUDA_INCS) -I./shared/inc
 SHARED_LIBS := $(CUDA_LIBS)
 
 # System paths
