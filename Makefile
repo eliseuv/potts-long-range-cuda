@@ -27,7 +27,7 @@ CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurand
 
 # Execution
 ifeq ($(LOCAL), HOME)
-	CUDA_EXEC := optirun nvprof
+	CUDA_EXEC := nvprof
 else ifeq ($(LOCAL), CLUSTER)
 	CUDA_EXEC := nvprof
 endif
