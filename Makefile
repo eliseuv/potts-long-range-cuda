@@ -1,9 +1,9 @@
 # Where is it compiled HOME/CLUSTER
 LOCAL := CLUSTER
 
-# System and Application to be compiled
+# System and Simulation to be compiled
 SYS := PottsLongRange
-APP := Evolution
+SIM := MetMCEvo
 
 # C Compiler
 COMPILER := g++
@@ -43,16 +43,16 @@ SYS_OBJ_FILES := $(patsubst ./sys/$(SYS)/src/%.cu, ./sys/$(SYS)/obj/%.o, $(SYS_O
 SYS_INCS  := -I./sys/$(SYS)/inc
 SYS_LIBS := $(CUDA_LIBS)
 
-# Application paths
-APP_SRC_FILES := $(wildcard ./app/$(APP)/src/*.cpp) $(wildcard ./app/$(APP)/src/*.cu)
-APP_OBJ_FILES := $(APP_SRC_FILES)
-APP_OBJ_FILES := $(patsubst ./app/$(APP)/src/%.cpp, ./app/$(APP)/obj/%.o, $(APP_OBJ_FILES))
-APP_OBJ_FILES := $(patsubst ./app/$(APP)/src/%.cu, ./app/$(APP)/obj/%.o, $(APP_OBJ_FILES))
+# Simulation paths
+SIM_SRC_FILES := $(wildcard ./sim/$(SIM)/src/*.cpp) $(wildcard ./sim/$(SIM)/src/*.cu)
+SIM_OBJ_FILES := $(SIM_SRC_FILES)
+SIM_OBJ_FILES := $(patsubst ./sim/$(SIM)/src/%.cpp, ./sim/$(SIM)/obj/%.o, $(SIM_OBJ_FILES))
+SIM_OBJ_FILES := $(patsubst ./sim/$(SIM)/src/%.cu, ./sim/$(SIM)/obj/%.o, $(SIM_OBJ_FILES))
 
-APP_INCS  := $(SYS_INCS) -I./app/$(APP)/inc
-APP_LIBS := $(SYS_LIBS)
+SIM_INCS  := $(SYS_INCS) -I./sim/$(SIM)/inc
+SIM_LIBS := $(SYS_LIBS)
 
-OBJ_FILES := $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
+OBJ_FILES := $(SYS_OBJ_FILES) $(SIM_OBJ_FILES)
 
 #########################################################################
 
@@ -62,11 +62,11 @@ OBJ_FILES := $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
 ./sys/$(SYS)/obj/%.o: ./sys/$(SYS)/src/%.cu
 	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(SYS_INCS) $(SYS_LIBS)
 
-# Application objects rule
-./app/$(APP)/obj/%.o: ./app/$(APP)/src/%.cpp
-	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(APP_INCS) $(APP_LIBS)
-./app/$(APP)/obj/%.o: ./app/$(APP)/src/%.cu
-	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(APP_INCS) $(APP_LIBS)
+# Simulation objects rule
+./sim/$(SIM)/obj/%.o: ./sim/$(SIM)/src/%.cpp
+	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(SIM_INCS) $(SIM_LIBS)
+./sim/$(SIM)/obj/%.o: ./sim/$(SIM)/src/%.cu
+	$(CUDA_COMPILER) -c $< -o $@ $(CUDA_FLAGS) $(SIM_INCS) $(SIM_LIBS)
 
 #########################################################################
 
@@ -74,14 +74,14 @@ OBJ_FILES := $(SYS_OBJ_FILES) $(APP_OBJ_FILES)
 all: clean cuda_build
 
 dirs:
-	mkdir -p ./sys/$(SYS)/obj ./app/$(APP)/obj ./app/$(APP)/bin
+	mkdir -p ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin
 
 cuda_build: dirs $(OBJ_FILES)
-	$(LINKER) $(OBJ_FILES) $(LDFLAGS) $(CUDA_LIBS) -o ./app/$(APP)/bin/$(APP)_cuda
+	$(LINKER) $(OBJ_FILES) $(LDFLAGS) $(CUDA_LIBS) -o ./sim/$(SIM)/bin/$(SIM)_cuda
 
 cuda_run: cuda_build
-	$(CUDA_EXEC) ./app/$(APP)/bin/$(APP)_cuda
+	$(CUDA_EXEC) ./sim/$(SIM)/bin/$(SIM)_cuda
 
 # Clean build
 clean:
-	rm -rf ./sys/$(SYS)/obj ./app/$(APP)/obj ./app/$(APP)/bin
+	rm -rf ./sys/$(SYS)/obj ./sim/$(SIM)/obj ./sim/$(SIM)/bin

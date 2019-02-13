@@ -3,6 +3,7 @@
 !*.*
 !*/
 !Makefile
+!TAGS
 
 # Directory with job scripts
 jobs/

@@ -1,0 +1,143 @@
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/timer.h,307
+class Timer {Timer13,153
+  typedef std::chrono::time_point<std::chrono::high_resolution_clock> hdtime;hdtime15,168
+  typedef std::chrono::duration<real> duration;duration16,246
+  hdtime _start;_start18,295
+  hdtime _end;_end19,312
+  duration _elapsed;_elapsed20,327
+  real _value;_value21,348
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/potts.cuh,531
+  unint _runs;_runs59,1650
+  unint _lx, _ly, _N, _q;_lx61,1678
+  unint _lx, _ly, _N, _q;_ly61,1678
+  unint _lx, _ly, _N, _q;_N61,1678
+  unint _lx, _ly, _N, _q;_q61,1678
+  unint *_lattice;_lattice62,1704
+  unint *_gpu_lattice;_gpu_lattice63,1723
+  real _T, _J, _BJ, _sig, _ssig;_T65,1780
+  real _T, _J, _BJ, _sig, _ssig;_J65,1780
+  real _T, _J, _BJ, _sig, _ssig;_BJ65,1780
+  real _T, _J, _BJ, _sig, _ssig;_sig65,1780
+  real _T, _J, _BJ, _sig, _ssig;_ssig65,1780
+  real *_E;_E67,1830
+  real *_M;_M68,1842
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/metcomp.cuh,0
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/gnuplot.h,382
+class GnuplotGnuplot10,141
+  FILE* pipe;pipe14,167
+Gnuplot::Gnuplot(void)Gnuplot35,579
+Gnuplot::Gnuplot(const std::string &command)Gnuplot42,713
+Gnuplot::~Gnuplot()~Gnuplot47,818
+void Gnuplot::operator()(const std::string &command)operator ()54,911
+void Gnuplot::point2D(real v0, real v1)point2D62,1077
+void Gnuplot::point3D(real v0, real v1, real v2)point3D70,1228
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/inc/metcomp.h,410
+template <typename T> inline void SWAP(T &a, T &b) {SWAP53,1046
+template <typename T> inline T SQR(const T a) { return a * a; }SQR59,1135
+inline const T &MAX(const T1 &a, const T2 &b) {MAX62,1248
+inline const T &MIN(const T1 &a, const T2 &b) {MIN67,1375
+inline T SIGN(const T1 &a, const T2 &b) {SIGN72,1502
+typedef unsigned int unint;unint82,1655
+#define INSTANTIATE_REAL(INSTANTIATE_REAL90,1748
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/src/metcomp.cu,124
+void CUDA_queryDevices(void)CUDA_queryDevices9,226
+void CUDA_queryDevices(std::string filename)CUDA_queryDevices38,1476
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/src/potts.cu,2604
+namespace cg = cooperative_groups;cg13,185
+#define LTHR LTHR17,245
+#define MAXBLOCK_X MAXBLOCK_X18,261
+#define MAXGRID_X MAXGRID_X19,285
+#define MAXGRID_Y MAXGRID_Y20,314
+__device__ T reduce_sum(T in, cg::thread_block cta)reduce_sum29,529
+__global__ void initRNG(curandState *const rngStates, const unint seed)initRNG54,944
+__global__ void red_shmem(const unint N, T *in_data, T *out_data)red_shmem64,1233
+__global__ void sq_arr(const unint N, T *const arr, T *const arr2)sq_arr104,2037
+__global__ void Lattice_T0zero_fill(const unint N, const unint s0, unint *const lattice)Lattice_T0zero_fill119,2425
+__global__ void Lattice_T0inf_fill(const unint N, const unint q, unint *const lattice, curandStaLattice_T0inf_fill129,2717
+__global__ void Magnet(const unint N, const unint *const lattice, unint *const sum_red)Magnet140,3043
+__global__ void H_LongRange_int(unint lx, unint ly, unint N, real ssign, unint *lattice, real *EH_LongRange_int167,3637
+__global__ void H_LongRange_int_local(unint *lattice, const unint lx, const unint N, const real H_LongRange_int_local203,4442
+void Potts2D<real>::_Lattice_fill(const bool T0inf, const unint s0)_Lattice_fill248,5585
+real Potts2D<real>::_Magnet(void)_Magnet288,6677
+real Potts2D<real>::_H_LongRange(void)_H_LongRange329,7886
+real Potts2D<real>::spec_heat(const unint eq_steps)spec_heat399,9825
+real Potts2D<real>::_Magnet_cpu(void)_Magnet_cpu484,12089
+real Potts2D<real>::_H_LongRange_cpu(void)_H_LongRange_cpu498,12391
+real Potts2D<real>::_H_LongRange_local_cpu(unint ix, unint iy, unint s)_H_LongRange_local_cpu544,13362
+void Potts2D<real>::MC_Metropolis_cpu(const unint steps)MC_Metropolis_cpu598,14453
+void Potts2D<real>::MC_Metropolis_cpu(const unint runs, const unint steps)MC_Metropolis_cpu679,16339
+real Potts2D<real>::suscept_cpu(const unint eq_steps)suscept_cpu780,18757
+real Potts2D<real>::spec_heat_cpu(const unint eq_steps)spec_heat_cpu807,19283
+Potts2D<real>::Potts2D(const unint lx, const unint ly, const unint q, const real T, const real JPotts2D838,19948
+Potts2D<real>::~Potts2D()~Potts2D861,20516
+void Potts2D<real>::reset(const real T, const real J, const real sig, const bool T0inf, const unreset873,20696
+real Potts2D<real>::energy(void)energy903,21197
+real Potts2D<real>::magnet(void)magnet908,21299
+void Potts2D<real>::print_grid()print_grid913,21391
+void Potts2D<real>::print()print925,21639
+void Potts2D<real>::plot_magnet(void)plot_magnet953,22474
+void Potts2D<real>::plot_energy(void)plot_energy971,22871
+void Potts2D<real>::write_data(void)write_data990,23298
+
+/home/drfreeman/Codes/PottsModel/sys/PottsLongRange/src/timer.cpp,223
+Timer<real>::Timer(void)Timer10,116
+void Timer<real>::start(void)start26,466
+void Timer<real>::stop(void)stop30,578
+real Timer<real>::val(void)val39,769
+void Timer<real>::print(std::string description)print44,864
+
+/home/drfreeman/Codes/PottsModel/Makefile,2022
+LOCAL := CLUSTERLOCAL2,36
+SYS := PottsLongRangeSYS5,93
+SIM := MetMCEvoSIM6,115
+COMPILER := g++COMPILER9,145
+CUDA_COMPILER := nvccCUDA_COMPILER12,204
+CUDA_FLAGS := -std=c++11 #-O3CUDA_FLAGS13,226
+LINKER := $(CUDA_COMPILER)LINKER15,265
+LDFLAGS := $(CUDA_FLAGS)LDFLAGS16,292
+	CUDA_PATH := /opt/cudaCUDA_PATH20,352
+	CUDA_PATH := /opt/cuda-9.0/lib64CUDA_PATH22,406
+CUDA_LIBS := -L$(CUDA_PATH)/lib -lcudart -lcurandCUDA_LIBS26,459
+	CUDA_EXEC := optirun nvprofCUDA_EXEC30,544
+	CUDA_EXEC := nvprofCUDA_EXEC32,603
+SYS_SRC_FILES := $(wildcard ./sys/$(SYS)/src/*.cpp) $(wildcard ./sys/$(SYS)/src/*.cu)SYS_SRC_FILES38,721
+SYS_OBJ_FILES := $(SYS_SRC_FILES)SYS_OBJ_FILES39,807
+SYS_OBJ_FILES := $(patsubst ./sys/$(SYS)/src/%.cpp, ./sys/$(SYS)/obj/%.o, $(SYS_OBJ_FILES))SYS_OBJ_FILES40,841
+SYS_OBJ_FILES := $(patsubst ./sys/$(SYS)/src/%.cu, ./sys/$(SYS)/obj/%.o, $(SYS_OBJ_FILES))SYS_OBJ_FILES41,933
+SYS_INCS  := -I./sys/$(SYS)/incSYS_INCS43,1025
+SYS_LIBS := $(CUDA_LIBS)SYS_LIBS44,1057
+SIM_SRC_FILES := $(wildcard ./sim/$(SIM)/src/*.cpp) $(wildcard ./sim/$(SIM)/src/*.cu)SIM_SRC_FILES47,1102
+SIM_OBJ_FILES := $(SIM_SRC_FILES)SIM_OBJ_FILES48,1188
+SIM_OBJ_FILES := $(patsubst ./sim/$(SIM)/src/%.cpp, ./sim/$(SIM)/obj/%.o, $(SIM_OBJ_FILES))SIM_OBJ_FILES49,1222
+SIM_OBJ_FILES := $(patsubst ./sim/$(SIM)/src/%.cu, ./sim/$(SIM)/obj/%.o, $(SIM_OBJ_FILES))SIM_OBJ_FILES50,1314
+SIM_INCS  := $(SYS_INCS) -I./sim/$(SIM)/incSIM_INCS52,1406
+SIM_LIBS := $(SYS_LIBS)SIM_LIBS53,1450
+OBJ_FILES := $(SYS_OBJ_FILES) $(SIM_OBJ_FILES)OBJ_FILES55,1475
+./sys/$(SYS)/obj/%.o: ./sys/$(SYS)/src/%.cpp./sys/$(SYS)/obj/%.o60,1620
+./sys/$(SYS)/obj/%.o: ./sys/$(SYS)/src/%.cu./sys/$(SYS)/obj/%.o62,1725
+./sim/$(SIM)/obj/%.o: ./sim/$(SIM)/src/%.cpp./sim/$(SIM)/obj/%.o66,1864
+./sim/$(SIM)/obj/%.o: ./sim/$(SIM)/src/%.cu./sim/$(SIM)/obj/%.o68,1977
+all: clean cuda_buildall74,2184
+dirs:dirs76,2207
+cuda_build: dirs $(OBJ_FILES)cuda_build79,2275
+cuda_run: cuda_buildcuda_run82,2386
+clean:clean86,2465
+
+/home/drfreeman/Codes/PottsModel/sim/MetMCEvo/src/MetMCEvo.cpp,21
+int main()main6,85
+
+/home/drfreeman/Codes/PottsModel/sim/QueryDevices/inc/metcomp.cuh,0
+
+/home/drfreeman/Codes/PottsModel/sim/QueryDevices/src/metcomp.cu,124
+void CUDA_queryDevices(void)CUDA_queryDevices9,226
+void CUDA_queryDevices(std::string filename)CUDA_queryDevices38,1476
+
+/home/drfreeman/Codes/PottsModel/sim/QueryDevices/src/QueryDevices.cpp,51
+int main(int argc, char const *argv[]) {main3,24
