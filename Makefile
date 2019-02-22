@@ -19,7 +19,7 @@ LDFLAGS := $(CUDA_FLAGS)
 ifeq ($(LOCAL), HOME)
 	CUDA_PATH := /opt/cuda
 else ifeq ($(LOCAL), CLUSTER)
-	CUDA_PATH := /opt/cuda-9.0
+	CUDA_PATH := /opt/cuda-10.0
 endif
 
 # Libraries
